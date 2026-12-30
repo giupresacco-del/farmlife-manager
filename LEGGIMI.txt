@@ -1,0 +1,16 @@
+FARMLIFE MANAGER – PACCHETTO PWA
+
+Contenuto:
+- index.html: applicazione
+- manifest.webmanifest: impostazioni installazione
+- sw.js: cache offline e rilevamento aggiornamenti
+- icons/: icone app
+
+PUBBLICAZIONE
+Caricare tutto il contenuto di questa cartella su un hosting statico con HTTPS. Non basta aprire index.html come file locale: installazione e aggiornamenti PWA richiedono HTTPS (oppure localhost per test).
+
+AGGIORNAMENTI
+Quando si modifica l'app, pubblicare il nuovo index.html e incrementare CACHE_NAME in sw.js (ad esempio shell-v2). Alla successiva apertura/ritorno in primo piano, il browser rileva la versione nuova e mostra il pulsante Aggiorna. I dati salvati in localStorage non vengono cancellati dall'aggiornamento.
+
+LIMITI ATTUALI
+I dati restano memorizzati sul singolo dispositivo/browser. La PWA non crea da sola una sincronizzazione cloud tra telefono e computer: per quella serviranno un backend e un sistema di account/sincronizzazione.
