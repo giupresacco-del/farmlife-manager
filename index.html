@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#183b2b">
 <title>FarmLife Manager v8 · Gestionale agricolo e agrituristico</title>
 <style>
@@ -327,4 +328,14 @@ function exportSave(){const data=JSON.stringify(state,null,2),blob=new Blob([dat
 if(!state.weather||!state.weather.period)generateWeather();
 $('rentItem')?.addEventListener('change',renderRentQuote);$('rentDuration')?.addEventListener('change',renderRentQuote);$('shopItem')?.addEventListener('change',updateShopDetails);$('shopCondition')?.addEventListener('change',updateShopDetails);
 render();
-</script></body></html>
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .catch(error => console.error('Registrazione Service Worker non riuscita:', error));
+  });
+}
+</script>
+
+</body></html>
